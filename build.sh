@@ -19,7 +19,7 @@ javac \
 
 mkdir -p dex
 $ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/d8 \
-    --lib "${ANDROID_HOME}/platforms/android-36/android.jar" \
+    --lib "${ANDROID_HOME}/platforms/${PLATFORM_VERSION}/android.jar" \
     --output dex bin/com/example/helloworld/MainActivity.class
 
 mkdir -p build/compiled
@@ -48,6 +48,8 @@ $ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner sign \
     --min-sdk-version 36 \
     build/$APK_NAME
 
+# This will only work if your Android device is already connected and recognized on the system
+# Run `adb devices` to check this
 if [[ "$1" == "install" ]]; then
     adb uninstall com.example.helloworld || true
     adb install -r build/$APK_NAME
