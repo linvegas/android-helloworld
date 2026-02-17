@@ -12,11 +12,18 @@ Building an Android APK without those annoying build systems
 
 ## Building and Running
 
-Before running, check if build tools versions are the same as the ones installed in your system. If not, simply change the global variables versions in `build.sh`.
+Before running, check if `$ANDROID_HOME` correspond to your system `android-sdk` directory.
+Every Android SDK tools should be inside one directory.
+Also check if the build tools versions are the same as the ones installed in your system.
+If not, simply change the global variables versions in `build.sh`.
+
+Just build:
 
 ```console
 ./build.sh
 ```
+
+Build and install the APK in the Android device:
 
 ```console
 ./build.sh install
